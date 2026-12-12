@@ -1,7 +1,7 @@
 import { useParams, useNavigate } from 'react-router-dom'
 import NotFound from './NotFound.jsx'
 import { useEffect, useState } from 'react'
-import { getProductById } from '../services/getProductById.js'
+import { getProductById } from '../services/products.js'
 import ItemDetail from './ItemDetail.jsx'
 
 function ItemDetailContainer() {
@@ -23,7 +23,7 @@ function ItemDetailContainer() {
     return () => { active = false }
   }, [productId])
 
-  if (!loading && error) return <NotFound message={error} />
+  if (!loading && !error && !product) return <NotFound message="Producto no encontrado." />
 
   return (
     <main className="detail-container">
