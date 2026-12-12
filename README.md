@@ -60,3 +60,9 @@ Para comprobarlo, ejecuta npm run dev y recarga la página: primero aparece “C
 El contador no existía en el repositorio anterior, por lo que se incorpora como componente independiente en este checkpoint y se utiliza desde ItemDetail. El carrito sigue siendo estático.
 
 GitHub Pages: https://esti090.github.io/noma-studio/ (requiere activar GitHub Actions en Settings > Pages).
+
+## Checkpoint 5: navegación completa
+
+React Router DOM 7 con BrowserRouter y basename de Vite. Layout compartido con Navbar, CartWidget, Footer y Outlet. Rutas: /, /category/:id, /item/:id y * (NotFound). Las categorías usan identificadores decoracion, iluminacion, textiles y ceramica. El listado filtra los datos asíncronos cuando cambia el parámetro; el detalle usa useParams y getProductById. NavLink y Link evitan recargas completas; useNavigate permite volver al catálogo. Los IDs desconocidos muestran NotFound.
+
+GitHub Pages copia index.html a 404.html durante el despliegue para permitir recargas y accesos directos a rutas SPA (el servidor puede responder HTTP 404 aunque React renderice la vista correcta). El carrito global y Firebase quedan pendientes.
