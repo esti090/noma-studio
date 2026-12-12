@@ -1,19 +1,27 @@
+import { useParams } from 'react-router-dom'
+import { categories } from '../mock/categories.js'
+import NotFound from './NotFound.jsx'
 import { useEffect, useState } from 'react'
 import { getProducts } from '../mock/asyncMock.js'
 import ItemList from './ItemList.jsx'
 
-function ItemListContainer({ greeting, onSelect }) {
+function ItemListContainer({ greeting }) {
+  const { id } = useParams()
+  const category = categories.find(c => c.id === id)
   const [items, setItems] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
 
   useEffect(() => {
     let active = true
+    setLoading(true)
+    setError(null)
+    setItems([])
 
     async function loadProducts() {
       try {
         const products = await getProducts()
-        if (active) setItems(products)
+        if (active) setItems(id ? products.filter(p => p.category === category?.name) : products)
       } catch {
         if (active) setError('No se han podido cargar los productos.')
       } finally {
@@ -23,13 +31,15 @@ function ItemListContainer({ greeting, onSelect }) {
 
     loadProducts()
     return () => { active = false }
-  }, [])
+  }, [id, category])
+
+  if (id && !category) return <NotFound message="Esta categoría no existe." />
 
   return (
     <main className="item-list-container">
       <div className="catalog-intro">
         <p className="eyebrow">OBJETOS PARA HABITAR MEJOR</p>
-        <h1>{greeting}</h1>
+        <h1>{category ? category.name : greeting}</h1>
         <p className="intro">Diseño cotidiano, materiales honestos y pequeños detalles que transforman tu hogar.</p>
       </div>
       <section className="catalog" aria-labelledby="catalog-title" aria-busy={loading}>
@@ -44,7 +54,7 @@ function ItemListContainer({ greeting, onSelect }) {
         ) : items.length === 0 ? (
           <p className="catalog-status">No hay productos disponibles.</p>
         ) : (
-          <ItemList items={items} onSelect={onSelect} />
+          <ItemList items={items} />
         )}
       </section>
     </main>
