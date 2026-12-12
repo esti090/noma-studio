@@ -2,7 +2,7 @@ import { useParams } from 'react-router-dom'
 import { categories } from '../mock/categories.js'
 import NotFound from './NotFound.jsx'
 import { useEffect, useState } from 'react'
-import { getProducts } from '../mock/asyncMock.js'
+import { getProducts } from '../services/products.js'
 import ItemList from './ItemList.jsx'
 
 function ItemListContainer({ greeting }) {
@@ -20,10 +20,10 @@ function ItemListContainer({ greeting }) {
 
     async function loadProducts() {
       try {
-        const products = await getProducts()
-        if (active) setItems(id ? products.filter(p => p.category === category?.name) : products)
-      } catch {
-        if (active) setError('No se han podido cargar los productos.')
+        const products = await getProducts(category?.name)
+        if (active) setItems(products)
+      } catch (e) {
+        if (active) setError(e.message || 'No se han podido cargar los productos.')
       } finally {
         if (active) setLoading(false)
       }
