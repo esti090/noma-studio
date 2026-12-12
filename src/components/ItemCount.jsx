@@ -1,15 +1,17 @@
 import { useState } from 'react'
 
-function ItemCount({ stock }) {
+function ItemCount({ stock, onAdd }) {
   const [quantity, setQuantity] = useState(0)
+  const selected = Math.min(quantity, stock)
   return (
     <div className="quantity-selector">
       <span>Cantidad</span>
       <div className="quantity-controls">
-        <button type="button" aria-label="Reducir cantidad" disabled={quantity <= 0} onClick={() => setQuantity(q => Math.max(0, q - 1))}>−</button>
-        <output aria-live="polite">{quantity}</output>
-        <button type="button" aria-label="Aumentar cantidad" disabled={quantity >= stock} onClick={() => setQuantity(q => Math.min(stock, q + 1))}>+</button>
+        <button type="button" aria-label="Reducir cantidad" disabled={selected <= 0} onClick={() => setQuantity(q => Math.max(0, Math.min(q, stock) - 1))}>−</button>
+        <output aria-live="polite">{selected}</output>
+        <button type="button" aria-label="Aumentar cantidad" disabled={selected >= stock} onClick={() => setQuantity(q => Math.min(stock, q + 1))}>+</button>
       </div>
+      <button className="purchase-button" type="button" disabled={selected <= 0} onClick={() => { onAdd(selected); setQuantity(0) }}>Agregar al carrito</button>
     </div>
   )
 }
