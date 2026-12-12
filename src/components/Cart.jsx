@@ -31,8 +31,7 @@ export default function Cart() {
             <h2>Resumen de compra</h2>
             <p>{totalItems} unidades</p>
             <div className="cart-total"><span>Total</span><strong>{money.format(totalPrice)}</strong></div>
-            <button className="purchase-button" disabled>Finalizar compra</button>
-            <p>Checkout disponible en el próximo módulo.</p>
+            <Link className="purchase-button checkout-link" to="/checkout">Finalizar compra</Link>
             <Link to="/">Seguir comprando</Link>
           </aside>
         </div>
