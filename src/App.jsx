@@ -1,3 +1,4 @@
+import Cart from './components/Cart.jsx'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout.jsx'
 import ItemListContainer from './components/ItemListContainer.jsx'
@@ -12,6 +13,7 @@ function App() {
           <Route index element={<ItemListContainer greeting="Bienvenidos a NOMA Studio" />} />
           <Route path="category/:id" element={<ItemListContainer greeting="Bienvenidos a NOMA Studio" />} />
           <Route path="item/:id" element={<ItemDetailContainer />} />
+          <Route path="cart" element={<Cart />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
