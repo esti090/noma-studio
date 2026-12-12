@@ -42,9 +42,21 @@ El historial conserva la primera pre-entrega de configuración inicial.
 - `src/mock/asyncMock.js`: exporta getProducts(), una Promise local que resuelve una copia del catálogo mediante setTimeout tras 2000 ms.
 - `ItemListContainer.jsx`: inicializa items con useState([]), llama a getProducts con async/await dentro de useEffect con dependencias vacías y actualiza items mediante setItems. Gestiona carga, error y catálogo vacío.
 - `ItemList.jsx`: recibe items por props y usa map con key={product.id}.
-- `Item.jsx`: presenta la imagen, nombre, categoría, descripción y precio en euros.
+- `Item.jsx`: presenta la imagen, nombre, categoría y precio en euros (la descripción pasa al detalle en el checkpoint 4).
 - `public/products/`: ilustraciones SVG locales, sin dependencias de servidores externos.
 
 Flujo: getProducts → Promise (2 segundos) → setItems → ItemList → Item.
 
 Para comprobarlo, ejecuta npm run dev y recarga la página: primero aparece “Cargando productos…” y después las ocho tarjetas. En desarrollo, StrictMode puede repetir el efecto para detectar problemas; la limpieza evita actualizar el estado de una ejecución descartada. No se utiliza ninguna API real ni Firebase todavía.
+
+## Checkpoint 4: detalle de producto
+
+- `src/services/getProductById.js`: busca por ID con find y devuelve una Promise que resuelve tras 500 ms o rechaza si no existe.
+- `ItemDetailContainer.jsx`: administra carga, error y producto con useEffect y useState; delega la presentación.
+- `ItemDetail.jsx`: muestra imagen, nombre, categoría, precio, descripción y stock.
+- `ItemCount.jsx`: componente independiente que recibe stock por props y limita la cantidad entre cero y el stock disponible.
+- `App.jsx`: selecciona temporalmente el ID mediante estado; el botón Ver detalle abre cada producto y Volver a la colección regresa al catálogo. React Router queda para el siguiente módulo.
+
+El contador no existía en el repositorio anterior, por lo que se incorpora como componente independiente en este checkpoint y se utiliza desde ItemDetail. El carrito sigue siendo estático.
+
+GitHub Pages: https://esti090.github.io/noma-studio/ (requiere activar GitHub Actions en Settings > Pages).
