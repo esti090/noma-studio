@@ -32,6 +32,19 @@ Para compilar: `npm run build`.
 - **styles.css**: define los estilos propios y el layout adaptable.
 - **main.jsx**: punto de entrada de React.
 
-Los componentes se organizan dentro de src/components. Las categorías son estáticas por ahora; no hay navegación real, catálogo, carrito funcional ni Firebase. Estas funcionalidades se incorporarán en próximos módulos.
+Los componentes se organizan dentro de src/components. Las categorías son estáticas por ahora; no hay navegación real, carrito funcional ni Firebase. Estas funcionalidades se incorporarán en próximos módulos.
 
 El historial conserva la primera pre-entrega de configuración inicial.
+
+## Checkpoint 3: listado dinámico y flujo asíncrono
+
+- `src/mock/products.js`: ocho productos con id, name, title, price, category, img, image, stock y description.
+- `src/mock/asyncMock.js`: exporta getProducts(), una Promise local que resuelve una copia del catálogo mediante setTimeout tras 2000 ms.
+- `ItemListContainer.jsx`: inicializa items con useState([]), llama a getProducts con async/await dentro de useEffect con dependencias vacías y actualiza items mediante setItems. Gestiona carga, error y catálogo vacío.
+- `ItemList.jsx`: recibe items por props y usa map con key={product.id}.
+- `Item.jsx`: presenta la imagen, nombre, categoría, descripción y precio en euros.
+- `public/products/`: ilustraciones SVG locales, sin dependencias de servidores externos.
+
+Flujo: getProducts → Promise (2 segundos) → setItems → ItemList → Item.
+
+Para comprobarlo, ejecuta npm run dev y recarga la página: primero aparece “Cargando productos…” y después las ocho tarjetas. En desarrollo, StrictMode puede repetir el efecto para detectar problemas; la limpieza evita actualizar el estado de una ejecución descartada. No se utiliza ninguna API real ni Firebase todavía.
