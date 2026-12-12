@@ -1,8 +1,12 @@
+import { useParams, useNavigate } from 'react-router-dom'
+import NotFound from './NotFound.jsx'
 import { useEffect, useState } from 'react'
 import { getProductById } from '../services/getProductById.js'
 import ItemDetail from './ItemDetail.jsx'
 
-function ItemDetailContainer({ productId, onBack }) {
+function ItemDetailContainer() {
+  const { id: productId } = useParams()
+  const navigate = useNavigate()
   const [product, setProduct] = useState(null)
   const [error, setError] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -19,9 +23,11 @@ function ItemDetailContainer({ productId, onBack }) {
     return () => { active = false }
   }, [productId])
 
+  if (!loading && error) return <NotFound message={error} />
+
   return (
     <main className="detail-container">
-      <button className="back-button" type="button" onClick={onBack}>← Volver a la colección</button>
+      <button className="back-button" type="button" onClick={() => navigate('/')}>← Volver a la colección</button>
       {loading ? <p role="status">Cargando producto…</p> :
         error ? <p role="alert">{error}</p> :
         product && <ItemDetail product={product} />}
