@@ -66,3 +66,7 @@ GitHub Pages: https://esti090.github.io/noma-studio/ (requiere activar GitHub Ac
 React Router DOM 7 con BrowserRouter y basename de Vite. Layout compartido con Navbar, CartWidget, Footer y Outlet. Rutas: /, /category/:id, /item/:id y * (NotFound). Las categorías usan identificadores decoracion, iluminacion, textiles y ceramica. El listado filtra los datos asíncronos cuando cambia el parámetro; el detalle usa useParams y getProductById. NavLink y Link evitan recargas completas; useNavigate permite volver al catálogo. Los IDs desconocidos muestran NotFound.
 
 GitHub Pages copia index.html a 404.html durante el despliegue para permitir recargas y accesos directos a rutas SPA (el servidor puede responder HTTP 404 aunque React renderice la vista correcta). El carrito global y Firebase quedan pendientes.
+
+## Checkpoint 6: carrito funcional
+
+CartContext y CartProvider mantienen el estado global en memoria. useCart expone addItem, removeItem, clear, isInCart, totalItems y totalPrice. Las actualizaciones son inmutables y las cantidades acumuladas no superan el stock. ItemCount envía la cantidad a ItemDetail; CartWidget enlaza a /cart y muestra la suma de unidades. Cart presenta subtotales, total, eliminación, vaciado y estado vacío. Finalizar compra es un placeholder deshabilitado. El estado se conserva entre rutas, no al recargar. Firebase y checkout real quedan pendientes.
