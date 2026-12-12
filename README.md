@@ -1,20 +1,17 @@
 # NOMA Studio
 
-NOMA Studio es la base de un e-commerce de decoración y objetos de diseño minimalista. En esta primera pre-entrega se configura la aplicación y se organiza su estructura inicial, sin productos, carrito ni checkout.
+E-commerce de decoración y objetos de diseño minimalista desarrollado con React 19 y Vite.
 
 ## Tecnologías
 
-- React 19
-- JavaScript (JSX)
+- React 19 y JavaScript (JSX)
 - Vite 6
-- Node.js y npm
-- Git y GitHub
-
-## Requisitos
-
-Node.js 20.19+ o 22.12+ y npm.
+- CSS tradicional (Flexbox y media queries)
+- Node.js, npm, Git y GitHub
 
 ## Instalación y ejecución
+
+Recomendado: Node.js 20.19+ o 22.12+ y npm.
 
 ```bash
 git clone https://github.com/esti090/noma-studio.git
@@ -23,20 +20,18 @@ npm install
 npm run dev
 ```
 
-Abre la dirección local indicada por Vite (habitualmente `http://localhost:5173`).
+Abre la dirección indicada por Vite (habitualmente http://localhost:5173).
+Para compilar: `npm run build`.
 
-Para generar el proyecto de producción:
+## Checkpoint 2: estructura y layout
 
-```bash
-npm run build
-```
+- **App.jsx**: compone la interfaz y pasa las props categories y greeting.
+- **Navbar.jsx**: muestra el branding y las categorías de productos recibidas por props, e integra CartWidget.
+- **CartWidget.jsx**: muestra un icono SVG y un contador estático de 0 productos.
+- **ItemListContainer.jsx**: recibe greeting y lo renderiza en un h1 centrado.
+- **styles.css**: define los estilos propios y el layout adaptable.
+- **main.jsx**: punto de entrada de React.
 
-## Estructura
+Los componentes se organizan dentro de src/components. Las categorías son estáticas por ahora; no hay navegación real, catálogo, carrito funcional ni Firebase. Estas funcionalidades se incorporarán en próximos módulos.
 
-- `public/`: recursos estáticos futuros.
-- `src/main.jsx`: punto de entrada de React.
-- `src/App.jsx`: componente raíz.
-- `src/components/Header.jsx`: componente inicial que muestra el título de la tienda.
-- `src/styles.css`: estilos propios mínimos.
-
-Este proyecto se ampliará posteriormente con catálogo, rutas, carrito, checkout y Firebase.
+El historial conserva la primera pre-entrega de configuración inicial.
