@@ -1,13 +1,14 @@
+import { NavLink } from 'react-router-dom'
 import CartWidget from './CartWidget.jsx'
 
 function Navbar({ categories }) {
   return (
     <header className="site-header">
       <nav className="navbar" aria-label="Navegación principal">
-        <span className="brand">NOMA<span className="brand-accent">.</span><small>STUDIO</small></span>
+        <NavLink to="/" end className="brand" aria-label="NOMA Studio, inicio">NOMA<span className="brand-accent">.</span><small>STUDIO</small></NavLink>
         <ul className="nav-categories">
           {categories.map((category) => (
-            <li key={category}><span>{category}</span></li>
+            <li key={category.id}><NavLink to={`/category/${category.id}`}>{category.name}</NavLink></li>
           ))}
         </ul>
         <CartWidget />
