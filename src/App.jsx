@@ -1,3 +1,5 @@
+import AuthPage from './components/AuthPage.jsx'
+import Checkout from './components/Checkout.jsx'
 import Cart from './components/Cart.jsx'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout.jsx'
@@ -14,6 +16,9 @@ function App() {
           <Route path="category/:id" element={<ItemListContainer greeting="Bienvenidos a NOMA Studio" />} />
           <Route path="item/:id" element={<ItemDetailContainer />} />
           <Route path="cart" element={<Cart />} />
+          <Route path="login" element={<AuthPage key="login" />} />
+          <Route path="register" element={<AuthPage key="register" registration />} />
+          <Route path="checkout" element={<Checkout />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
