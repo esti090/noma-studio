@@ -1,24 +1,21 @@
-import { useState } from 'react'
-import Navbar from './components/Navbar.jsx'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import Layout from './components/Layout.jsx'
 import ItemListContainer from './components/ItemListContainer.jsx'
 import ItemDetailContainer from './components/ItemDetailContainer.jsx'
-
-const categories = ['Decoración', 'Iluminación', 'Textiles', 'Cerámica']
+import NotFound from './components/NotFound.jsx'
 
 function App() {
-  const [selectedId, setSelectedId] = useState(null)
-  function selectProduct(id) {
-    setSelectedId(id)
-    window.scrollTo(0, 0)
-  }
-
   return (
-    <>
-      <Navbar categories={categories} />
-      {selectedId === null
-        ? <ItemListContainer greeting="Bienvenidos a NOMA Studio" onSelect={selectProduct} />
-        : <ItemDetailContainer key={selectedId} productId={selectedId} onBack={() => selectProduct(null)} />}
-    </>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <Routes>
+        <Route path="/" element={<Layout />}>
+          <Route index element={<ItemListContainer greeting="Bienvenidos a NOMA Studio" />} />
+          <Route path="category/:id" element={<ItemListContainer greeting="Bienvenidos a NOMA Studio" />} />
+          <Route path="item/:id" element={<ItemDetailContainer />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   )
 }
 
