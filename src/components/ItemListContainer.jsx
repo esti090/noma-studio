@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { getProducts } from '../mock/asyncMock.js'
 import ItemList from './ItemList.jsx'
 
-function ItemListContainer({ greeting }) {
+function ItemListContainer({ greeting, onSelect }) {
   const [items, setItems] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -44,7 +44,7 @@ function ItemListContainer({ greeting }) {
         ) : items.length === 0 ? (
           <p className="catalog-status">No hay productos disponibles.</p>
         ) : (
-          <ItemList items={items} />
+          <ItemList items={items} onSelect={onSelect} />
         )}
       </section>
     </main>
